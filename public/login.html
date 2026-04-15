@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backend Developer | Login</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-layout">
+      <section class="brand-panel">
+        <div class="brand-mark">BD</div>
+        <p class="eyebrow">Backend Developer</p>
+        <h1>Sign in to your workspace.</h1>
+        <p class="lead">
+          Access the protected dashboard, manage events, and review bookings with a cleaner multi-page flow.
+        </p>
+        <div class="feature-stack">
+          <div class="feature-card">
+            <h3>Secure Access</h3>
+            <p>JWT-based authentication with route protection and token expiry handling.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Role-Aware Dashboard</h3>
+            <p>Admins see platform-wide data. Users see their own bookings and actions first.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Booking Workflow</h3>
+            <p>Create events, reserve seats, and manage booking status from one dashboard.</p>
+          </div>
+        </div>
+      </section>
+
+      <main class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-header">
+            <p class="eyebrow">Welcome Back</p>
+            <h2>Login</h2>
+            <p class="muted">Start here. If you do not have an account yet, create one on the next page.</p>
+          </div>
+
+          <div id="message-box" class="message hidden"></div>
+
+          <form id="login-form" class="stack-form">
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" placeholder="kunal@example.com" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" placeholder="Enter your password" required />
+            </label>
+            <button type="submit" class="primary-button">Login</button>
+          </form>
+
+          <div class="auth-footer">
+            <span class="muted">New here?</span>
+            <a href="/register" class="text-link">Create account</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

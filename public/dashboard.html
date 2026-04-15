@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backend Developer | Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-mark">BD</div>
+          <p class="eyebrow">Backend Developer</p>
+          <h1 class="sidebar-title">Control Center</h1>
+          <p class="muted">
+            Move through event management and booking operations with a role-aware dashboard.
+          </p>
+        </div>
+
+        <nav class="nav-stack">
+          <button class="nav-button active" data-view="overview" type="button">Overview</button>
+          <button class="nav-button" data-view="events" type="button">Events</button>
+          <button class="nav-button" data-view="bookings" type="button">Bookings</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="muted small-label">Signed in as</p>
+          <h3 id="sidebar-user-name">User</h3>
+          <span id="role-pill" class="role-pill">user</span>
+        </div>
+
+        <button id="logout-button" class="secondary-button wide-button" type="button">Logout</button>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">Protected Dashboard</p>
+            <h2 id="welcome-text">Welcome</h2>
+            <p id="role-description" class="muted">
+              Loading your dashboard view.
+            </p>
+          </div>
+          <div class="header-actions">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span id="connection-status">Connecting</span>
+            </div>
+            <button id="refresh-button" class="secondary-button" type="button">Refresh data</button>
+          </div>
+        </header>
+
+        <div id="message-box" class="message hidden"></div>
+
+        <section id="overview-view" class="view-panel">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <p class="small-label">Total Events</p>
+              <h3 id="stat-events">0</h3>
+            </article>
+            <article class="stat-card">
+              <p class="small-label">My or Visible Bookings</p>
+              <h3 id="stat-bookings">0</h3>
+            </article>
+            <article class="stat-card">
+              <p class="small-label">Role</p>
+              <h3 id="stat-role">user</h3>
+            </article>
+          </div>
+
+          <div class="hero-banner">
+            <div>
+              <p class="eyebrow">Role Summary</p>
+              <h3 id="overview-title">User workspace</h3>
+              <p id="overview-copy" class="muted"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="events-view" class="view-panel hidden">
+          <div class="content-grid">
+            <form id="event-form" class="panel-card stack-form">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Event Management</p>
+                  <h3 id="event-form-title">Create Event</h3>
+                </div>
+                <button id="cancel-edit-button" class="text-button hidden" type="button">Cancel edit</button>
+              </div>
+
+              <input type="hidden" name="eventId" />
+              <label>
+                <span>Title</span>
+                <input name="title" type="text" placeholder="Tech Meetup 2026" required />
+              </label>
+              <label>
+                <span>Description</span>
+                <textarea name="description" rows="4" placeholder="Share event details" required></textarea>
+              </label>
+              <label>
+                <span>Location</span>
+                <input name="location" type="text" placeholder="Bangalore" required />
+              </label>
+              <label>
+                <span>Date</span>
+                <input name="date" type="datetime-local" required />
+              </label>
+              <label>
+                <span>Capacity</span>
+                <input name="capacity" type="number" min="1" value="50" required />
+              </label>
+              <button type="submit" id="event-submit-button" class="primary-button">Create event</button>
+            </form>
+
+            <div class="panel-card">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Event Catalog</p>
+                  <h3>Available Events</h3>
+                </div>
+              </div>
+              <div id="events-list" class="list-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="bookings-view" class="view-panel hidden">
+          <div class="panel-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Bookings</p>
+                <h3 id="bookings-title">My Bookings</h3>
+              </div>
+            </div>
+            <div id="bookings-list" class="list-grid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
